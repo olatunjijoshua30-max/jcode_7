@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript</title>
+</head>
+<body>
+    <section id="hero">
+        <div class="sec">
+            <form action method="post">
+                <table>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Test1</th>
+                        <th>Test2</th>
+                        <th>Exam</th>
+                        <th>Total</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="text" name="Subject" id="subjecta" placeholder="Enter Subject" oninput="cal()">
+                        </td>
+                        <td>
+                            <input type="number" name="test1a" id="test1a" placeholder="test1" oninput="cal()">
+                        </td>
+                        <td>
+                            <input type="number" name="test2a" id="test2a" placeholder="test2" oninput="cal()">
+                        </td>
+                        <td>
+                            <input type="number" name="exama" id="exama" placeholder="Examination" oninput="cal()">
+                        </td>
+                        <td>
+                            <input type="number" name="totala" id="totala" placeholder="Total" oninput="cal()">
+                        </td>
+                    </tr>
+                </table><br><br>
+                <table>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Remark</th>
+                    </tr>
+                    <tr>
+                  
+                        <td id="rsuba"></td>
+                        <td id="rtotala"></td>
+                        <td id="rgradea"></td>
+                        <td id="rremarka"></td>
+                    </tr>
+                </table>
+            
+            </form>
+
+        </div>
+            <script type="text/javascript">
+                    function cal() {
+                        let subjecta = document.getElementById("subjecta").value;  
+                        document.getElementById("rsuba").innerHTML = subjecta; 
+                        
+                        let test1a = document.getElementById("test1a").value;
+                        let test2a = document.getElementById("test2a").value;
+                        let exama = document.getElementById("exama").value;
+
+
+                        let message = "";
+
+
+                        if (test1a < 1 && test1a > 20) {
+                         message = alert("invalid score");
+                        }
+                        if (test2a < 1 && test2a > 20) {
+                             message = alert("invalid score");
+                        }
+                        if (exama < 1 && exama > 60) {
+                              message = alert("invalid score");
+                        }
+
+
+                        let totala = Number(test1a) + Number(test2a) + Number(exama);
+                        document.getElementById("totala").value = totala;
+                        document.getElementById("rtotala").innerHTML = totala;
+
+                        if (totala >= 70 && totala <= 100) {
+                            document.getElementById("rgradea").innerHTML = "A";
+                            document.getElementById("rremarka").innerHTML = "Execellent";
+                        } else if (totala >= 59 && totala <= 69){
+
+                             document.getElementById("rgradea").innerHTML = "B";
+                            document.getElementById("rremarka").innerHTML = "Good";
+
+
+                        } else if (totala >= 49 && totala <= 59){
+                             document.getElementById("rgradea").innerHTML = "C";
+                            document.getElementById("rremarka").innerHTML = "Credit";
+
+                        } else if (totala >= 39 && totala <= 49){
+                             document.getElementById("rgradea").innerHTML = "D";
+                            document.getElementById("rremarka").innerHTML = "Poor";
+
+                        } else if (totala >= 0 && totala <= 39) {
+                                 document.getElementById("rgradea").innerHTML = "F";
+                            document.getElementById("rremarka").innerHTML = "Fail";
+
+                        } else{
+                                 document.getElementById("rgradea").innerHTML = "Invalid Score";
+                            document.getElementById("rremarka").innerHTML = "Invalid Score";
+
+                        }
+
+
+
+
+
+                    }
+                    
+
+                </script>
+ 
+
+    </section>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #hero{
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            background-color: hotpink;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .sec{
+            display: flex;
+            height: 70%;
+            width: 70%;
+            background-color: white;
+            justify-content: center;
+
+            align-items: center;
+        }
+    </style>
+    
+</body>
+</html>
